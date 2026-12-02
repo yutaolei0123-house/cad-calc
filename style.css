@@ -1,0 +1,65 @@
+body { font-family: -apple-system, sans-serif; background: #181a1b; color: #e8e6e3; margin: 0; padding: 16px; }
+.container { max-width: 1850px; margin: 0 auto; }
+
+/* 左、中、右三栏并排布局 */
+.main-panel { display: flex; gap: 16px; align-items: flex-start; }
+.panel { background: #222526; padding: 16px; border-radius: 10px; border: 1px solid #333; }
+.left { flex: 0 0 380px; display: flex; flex-direction: column; min-height: 360px; }
+.center { flex: 0 0 330px; background: #0d1117; border-color: #30363d; display: flex; flex-direction: column; }
+.saved-wrap { flex: 1; background: #0d1117; border-color: #30363d; min-width: 300px; min-height: 360px; overflow-x: auto; }
+
+.row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+.between { justify-content: space-between; }
+.bottom-actions { margin-top: auto; margin-bottom: 0; }
+.title-blue { color: #4da6ff; font-size: 16px; }
+.sub-title { font-size: 13px; color: #58a6ff; margin-bottom: 12px; font-weight: bold; }
+
+input { flex: 1; padding: 10px 12px; font-size: 17px; background: #141516; border: 2px solid #444; border-radius: 6px; color: #fff; outline: none; min-width: 0; }
+input:focus { border-color: #007bff; }
+button { padding: 9px 13px; font-size: 13px; font-weight: bold; border-radius: 6px; cursor: pointer; border: none; color: #fff; }
+.btn-blue { background: #007bff; }
+.btn-plus { font-size: 22px; line-height: 1; padding: 8px 18px; }
+.btn-green { background: #28a745; }
+.btn-green:hover { background: #2ea043; }
+.btn-save-quick { padding: 7px 11px; font-size: 12px; white-space: nowrap; }
+.btn-gray { background: #333; } .btn-red { background: #8b2635; }
+
+.res-box { background: #141516; padding: 14px; border-radius: 8px; margin: 10px 0; }
+.res-line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #2c2f33; align-items: center; }
+.gold { color: #ffcc00; font-size: 24px; font-weight: bold; }
+.bold-18 { font-size: 18px; font-weight: bold; }
+.bold { font-weight: bold; }
+.err { color: #ff6b6b; font-size: 13px; min-height: 18px; margin: 4px 0; }
+
+/* 中栏顶部锁定目标总长 */
+.target-box { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #30363d; }
+.target-label { font-size: 12px; color: #ffcc00; font-weight: bold; }
+.target-box input { border-color: #ffcc00; color: #ffcc00; font-weight: bold; width: 100%; box-sizing: border-box; margin-top: 6px; }
+
+/* 中栏：CAD 竖排尺寸链 */
+.chain { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
+.seg-row { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
+.seg { position: relative; width: 115px; height: 108px; display: flex; align-items: center; justify-content: center; border-top: 1.5px solid #ff4444; flex-shrink: 0; }
+.seg-row:last-child .seg { border-bottom: 1.5px solid #ff4444; }
+.v-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; background: #ff4444; }
+.dim-txt { position: relative; z-index: 2; transform: rotate(-90deg); white-space: nowrap; font-family: monospace; font-size: 15px; font-weight: bold; color: #00ffff; background: #0d1117; padding: 3px 6px; user-select: none; }
+.seg.recalc .dim-txt { color: #181a1b; background: #ffcc00; }
+.seg-del { position: absolute; right: 4px; top: 4px; font-size: 11px; color: #666; z-index: 3; padding: 2px 4px; cursor: pointer; }
+.seg-del:hover { color: #ff6b6b; }
+
+/* 左右两侧操作按钮 */
+.side-btn { padding: 7px 12px; font-size: 13px; border-radius: 5px; min-width: 46px; }
+.btn-edit { background: #1f6feb; }
+.btn-edit:hover { background: #388bfd; }
+.btn-sub { background: #d29922; color: #181a1b; }
+.btn-sub:hover { background: #e3b341; }
+.edit-inline { width: 92px; padding: 5px 6px; font-size: 14px; z-index: 5; text-align: center; border-color: #388bfd; }
+
+/* 右栏：已保存的各列横向并排全展开区 */
+.saved-grid { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; align-items: flex-start; }
+.saved-col { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 12px; min-width: 135px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.sum-tag { background: #ffcc00; color: #181a1b; border: 2px solid #ff4444; font-weight: bold; padding: 5px 8px; border-radius: 4px; width: 100%; text-align: center; box-sizing: border-box; margin: 6px 0 10px 0; }
+.saved-col .seg { width: 105px; height: 102px; }
+.saved-col .seg:last-of-type { border-bottom: 1.5px solid #ff4444; }
+.saved-col .dim-txt { background: #161b22; }
+.saved-col .seg.recalc .dim-txt { background: #ffcc00; color: #181a1b; }

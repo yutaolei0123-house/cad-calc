@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>CAD 尺寸链计算与反推工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="main-panel">
+    <!-- 左栏：输入与汇总 -->
+    <div class="panel left">
+      <div class="row between">
+        <strong id="colTitle" class="title-blue">当前：第 1 列</strong>
+        <span style="font-size:12px;color:#3fb950">● 已开启本地自动保存</span>
+      </div>
+      <div class="row">
+        <input id="dimIn" placeholder="输入尺寸如 18 7/16，按 + 号添加" autofocus autocomplete="off">
+        <button class="btn-blue btn-plus" onclick="addDim()" title="按键盘 + 键也可直接添加">+</button>
+      </div>
+      <div id="err" class="err"></div>
+      <div class="res-box">
+        <div class="res-line"><span>当前总和（最简）：</span><span id="resSimple" class="gold">0"</span></div>
+        <div class="res-line"><span>强制 1/16 精确：</span><span id="res16" class="bold-18">0 0/16"</span></div>
+        <div class="res-line" id="diffLine" style="display:none"><span>与目标总长差值：</span><span id="resDiff" class="bold"></span></div>
+      </div>
+      <div class="row bottom-actions">
+        <button class="btn-gray" onclick="undoDim()">↩ 撤销</button>
+        <button class="btn-red" onclick="clearDims()">🗑 清空当前列</button>
+      </div>
+    </div>
+
+    <!-- 中栏：顶部锁定目标总长 + 下方 CAD 尺寸链 -->
+    <div class="panel center">
+      <div class="row between">
+        <span class="sub-title" style="margin:0">CAD 尺寸链（左改 / 右减）</span>
+        <button class="btn-green btn-save-quick" onclick="saveCol()">💾 保存本列并开新列</button>
+      </div>
+      <div class="target-box">
+        <label class="target-label">📌 锁定目标总长 (Total)：</label>
+        <input id="targetIn" placeholder="例如: 118 5/16" oninput="onTargetChange()" autocomplete="off">
+      </div>
+      <div id="chainBox" class="chain"></div>
+    </div>
+
+    <!-- 右栏：已保存的各列对比区 -->
+    <div class="panel saved-wrap">
+      <div class="row between" style="margin-bottom:12px">
+        <span class="sub-title" style="margin:0">已保存的各列对比（CAD 竖排全展开视图）</span>
+        <button class="btn-red" style="padding:5px 10px;font-size:12px" onclick="clearAllSaved()">清空全部历史</button>
+      </div>
+      <div id="savedBox" class="saved-grid"></div>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
